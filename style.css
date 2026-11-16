@@ -1,0 +1,218 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --page: #050a13;
+  --panel: #0a111e;
+  --card: #0b1422;
+  --muted: #8fa0b8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 10px 36px;
+  background: #000;
+  color: #edf4ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  width: min(100%, 700px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 20px;
+  color: #8dc5ff;
+  font-size: clamp(27px, 5vw, 38px);
+  line-height: 1.2;
+  font-weight: 800;
+  text-shadow: 0 0 2px #60a5fa, 0 0 12px rgba(59,130,246,.75);
+}
+
+.board {
+  max-height: 86vh;
+  min-height: 570px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 3px solid #ff7a18;
+  background: #080d17;
+  scrollbar-width: thin;
+  scrollbar-color: #4c5a70 #101827;
+}
+
+.effect-card {
+  min-height: 164px;
+  margin-bottom: 12px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border: 1px solid #17283d;
+  border-radius: 9px;
+  background: var(--card);
+}
+
+.effect-card:last-child { margin-bottom: 0; }
+
+.preview, .code {
+  min-width: 0;
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #17283d;
+  border-radius: 7px;
+  background: #0a1220;
+}
+
+.demo {
+  position: relative;
+  isolation: isolate;
+  width: min(82%, 150px);
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #64748b;
+  border-radius: 9px;
+  background: #0a1020;
+  color: #dbeafe;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .25px;
+}
+
+/* 1. Dashed Border */
+.dashed {
+  border: 1px dashed #38bdf8;
+  animation: dash 1s linear infinite;
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px, rgba(56,189,248,.12) 5px 7px);
+}
+@keyframes dash {
+  to { background-position: 14px 0; }
+}
+
+/* 2. Rainbow Border */
+.rainbow { border: 0; }
+.rainbow::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet, red);
+  background-size: 400%;
+  animation: rainbow 4s linear infinite;
+}
+.rainbow::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: 7px;
+  background: #0a1020;
+}
+@keyframes rainbow {
+  0% { background-position: 0 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+/* 3. Pulse Border */
+.pulse::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #818cf8;
+  background: transparent;
+  animation: pulseBorder 2s ease-out infinite;
+}
+@keyframes pulseBorder {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.35, 1.65); opacity: 0; }
+}
+
+/* 4. Corner Draw */
+.corner { border-color: transparent; }
+.corner::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -2px;
+  border-radius: inherit;
+  background:
+    linear-gradient(#22c55e,#22c55e) top left / 3px 3px no-repeat,
+    linear-gradient(#22c55e,#22c55e) top left / 3px 3px no-repeat,
+    linear-gradient(#22c55e,#22c55e) bottom right / 3px 3px no-repeat,
+    linear-gradient(#22c55e,#22c55e) bottom right / 3px 3px no-repeat;
+  animation: cornerDraw 2s linear infinite;
+}
+@keyframes cornerDraw {
+  0%, 100% {
+    background-size: 3px 3px, 3px 3px, 3px 3px, 3px 3px;
+  }
+  50% {
+    background-size: 55% 3px, 3px 70%, 55% 3px, 3px 70%;
+  }
+}
+
+/* 5. Shine Border */
+.shine { overflow: hidden; }
+.shine::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 -100px;
+  width: 60px;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent);
+  animation: shine 2s linear infinite;
+}
+@keyframes shine {
+  0% { left: -100px; }
+  100% { left: 150%; }
+}
+
+/* 6. Electric Border */
+.electric {
+  border: 2px solid #a855f7;
+  box-shadow: 0 0 10px rgba(168,85,247,.65), inset 0 0 8px rgba(168,85,247,.2);
+  animation: flicker .2s infinite alternate;
+}
+@keyframes flicker {
+  from { box-shadow: 0 0 5px #a855f7, inset 0 0 4px rgba(168,85,247,.25); }
+  to { box-shadow: 0 0 15px #a855f7, 0 0 28px rgba(168,85,247,.55), inset 0 0 10px rgba(168,85,247,.4); }
+}
+
+/* 7. Morph Border */
+.morph {
+  border: 3px solid #f97316;
+  animation: morph 3s ease-in-out infinite;
+}
+@keyframes morph {
+  0%, 100% { border-radius: 9px; }
+  50% { border-radius: 28px 8px 28px 8px; }
+}
+
+@media (max-width: 520px) {
+  body { padding: 18px 7px 28px; }
+  .board { padding: 7px; }
+  .effect-card {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 7px;
+  }
+  .preview { min-height: 115px; }
+  .code { min-height: 125px; padding: 12px; }
+  .demo { height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 4s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050a13">
+  <title>CSS Border Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>CSS Border Animation</h1>
+    <section class="board" aria-label="CSS border animation examples">
+      <article class="effect-card">
+        <div class="preview"><div class="demo dashed">Dashed Border</div></div>
+        <div class="code">
+          <h2>Dashed Border CSS</h2>
+          <pre><code>.dashed {
+  border: 3px dashed #38bdf8;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="effect-card">
+        <div class="preview"><div class="demo rainbow">Rainbow Border</div></div>
+        <div class="code">
+          <h2>Rainbow Border CSS</h2>
+          <pre><code>.rainbow::before {
+  background: linear-gradient(
+    45deg, red, orange, yellow,
+    green, blue, indigo, violet, red
+  );
+  background-size: 400%;
+  animation: rainbow 4s linear infinite;
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="effect-card">
+        <div class="preview"><div class="demo pulse">Pulse Border</div></div>
+        <div class="code">
+          <h2>Pulse Border CSS</h2>
+          <pre><code>.pulse::before {
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #818cf8;
+  background: transparent;
+  animation: pulseBorder 2s ease-out infinite;
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="effect-card">
+        <div class="preview"><div class="demo corner">Corner Draw</div></div>
+        <div class="code">
+          <h2>Corner Draw CSS</h2>
+          <pre><code>.corner::before {
+  inset: -2px;
+  background:
+    linear-gradient(#22c55e,#22c55e) top left / 3px 3px no-repeat,
+    linear-gradient(#22c55e,#22c55e) top left / 3px 3px no-repeat,
+    linear-gradient(#22c55e,#22c55e) bottom right / 3px 3px no-repeat,
+    linear-gradient(#22c55e,#22c55e) bottom right / 3px 3px no-repeat;
+  animation: cornerDraw 2s linear infinite;
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="effect-card">
+        <div class="preview"><div class="demo shine">Shine Border</div></div>
+        <div class="code">
+          <h2>Shine Border CSS</h2>
+          <pre><code>.shine::before {
+  inset: 0;
+  background: linear-gradient(
+    120deg, transparent,
+    rgba(255,255,255,.4), transparent
+  );
+  width: 60px;
+  left: -100px;
+  z-index: 0;
+  animation: shine 2s linear infinite;
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="effect-card">
+        <div class="preview"><div class="demo electric">Electric Border</div></div>
+        <div class="code">
+          <h2>Electric Border CSS</h2>
+          <pre><code>.electric {
+  border: 2px solid #a855f7;
+  animation: flicker .2s infinite alternate;
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="effect-card">
+        <div class="preview"><div class="demo morph">Morph Border</div></div>
+        <div class="code">
+          <h2>Morph Border CSS</h2>
+          <pre><code>.morph {
+  border: 3px solid #f97316;
+  animation: morph 3s ease-in-out infinite;
+}</code></pre>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
